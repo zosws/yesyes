@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yaaa</title>
+    <script>
+        function calculateSubtotal(service, sessions) {
+            let price = 0;
+            switch(service) {
+                case "Dental Check-up (PHP 850)":
+                    price = 850;
+                    break;
+                case "Eye Check-up (PHP 900)":
+                    price = 900;
+                    break;
+                case "Physical Exam (PHP 800)":
+                    price = 800;
+                    break;
+                default:
+                    return "Service not found";
+            }
+            return price * sessions;
+        }
+
+        function calculateDiscount(total, ctype) {
+            if (ctype === "PWD/Senior") {
+                return total * 0.15;
+            } else {
+                return 0;
+            }
+        }
+
+        function printSummary() {
+            let fullname = document.getElementById("fullname").value;
+            let idnum = document.getElementById("id").value;
+            let service = document.getElementById("serviceInput").value;
+            let sessions = parseInt(document.getElementById("sessions").value);
+            let ctype = document.getElementById("ctype").value;
+
+            let subtotal = calculateSubtotal(service, sessions);
+            let discount = calculateDiscount(subtotal, ctype);
+            let total = subtotal - discount;
+
+            document.getElementById("output").innerHTML = `
+                <h3>Appointment Summary</h3>
+                <p><strong>Name:</strong> ${fullname}</p>
+                <p><strong>ID Number:</strong> ${idnum}</p>
+                <p><strong>Service:</strong> ${service}</p>
+                <p><strong>Sessions:</strong> ${sessions}</p>
+                <p><strong>Customer Type:</strong> ${ctype}</p>
+                <p><strong>Subtotal:</strong> PHP ${subtotal}</p>
+                <p><strong>Discount:</strong> PHP ${discount}</p>
+                <p><strong>Total Amount:</strong> PHP ${total}</p>
+            `;
+            return false;
+        }
+    </script>
+</head>
+<body>
+    <form onsubmit="return printSummary()">
+        <label for="fullname">Full Name:</label><br>
+        <input type="text" id="fullname" name="fullname" required><br>
+
+        <label for="id">ID Number:</label><br>
+        <input type="text" id="id" name="id" required><br>
+
+        <label for="serviceInput">Service:</label><br>
+        <input list="service" id="serviceInput" name="serviceInput" required>
+        <datalist id="service">
+            <option value="Dental Check-up (PHP 850)">
+            <option value="Eye Check-up (PHP 900)">
+            <option value="Physical Exam (PHP 800)"> 
+        </datalist><br>
+
+        <label for="sessions">Sessions Needed (max 3):</label><br>
+        <input type="number" id="sessions" name="sessions" min="1" max="3" required><br>
+
+        <label for="ctype">Customer Type:</label><br>
+        <select id="ctype" name="ctype" required>
+            <option value="Regular">Regular</option>
+            <option value="PWD/Senior">PWD/Senior</option>
+        </select><br><br>
+
+        <input type="submit" value="Book Appointment">
+    </form>
+
+    <div id="output"></div>
+</body>
+</html>
